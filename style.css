@@ -1,0 +1,98 @@
+.active-class{
+        background-color: blue !important;
+        color: aliceblue;
+    }
+    .non-active{
+        background-color: white;
+    }
+    #module {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 100%;
+        height: 100vh;
+        background: rgba(255, 255, 255, 0.2);
+        backdrop-filter: blur(10px);
+        display: none;
+        place-items: center;
+    }
+
+    .module-box {
+        width: 1000px;
+        height: 600px;
+        background-color: black;
+        display: grid;
+        place-content: center;
+        border-radius: 25px;
+        display: grid;
+        gap: 80px;
+        grid-template-areas: 'percent percent'
+            'wrong-question correct-question';
+    }
+
+    .box {
+        height: 200px;
+        border: 2px solid aliceblue;
+        border-radius: 20px;
+    }
+
+    .top {
+        width: 800px;
+        grid-area: percent;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+    }
+    #percentage{
+        font-size: 50px;
+        color: aliceblue;
+    }
+    .percent-box{
+        width: 600px;
+        height: 10px;
+        border-radius: 10px;
+        background-color: rgb(190, 190, 190);
+    }
+    #percent-box2{
+        width: 50%;
+        height: 10px;
+        border-radius: 10px;
+        background-color: green;
+    }
+    .bottom-left {
+        width: 350px;
+        grid-area: wrong-question;
+        background-color: rgba(255, 0, 0, 0.2);
+        border-color: red;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        
+    }
+    #wrong-ans{
+        font-size: 50px;
+    }
+    .bottom-left p{
+        color: red;
+        font-size: 25px;
+    }
+    
+    .bottom-right {
+        width: 350px;
+        grid-area: correct-question;
+        background-color: rgba(0, 128, 0, 0.2);
+        border-color: green;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+    }
+    #correct-ans{
+        font-size: 50px;
+    }
+    .bottom-right p{
+        color: green;
+        font-size: 25px;
+    }

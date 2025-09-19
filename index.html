@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiz</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div>
+        <p id="question">What is the Founder of Pakistan?</p>
+        <ul id="options">
+            <li>Altaf</li>
+            <li>Nawaz</li>
+            <li>Imran</li>
+            <li>Qued</li>
+        </ul>
+        <button id="gotoNext-btn" onclick="gotoNext()" disabled>Next Question</button>
+        <button id="finish-btn" style="display: none;" onclick="finishQuiz()" disabled>Finish</button>
+    </div>
+    <div id="score"></div>
+    <div id="module">
+        <div class="module-box">
+            <div class="top box">
+                <p id="percentage">70%</p>
+                <div class="percent-box">
+                    <div id="percent-box2"></div>
+                </div>
+            </div>
+            <div class="bottom-left box">
+                <p id="wrong-ans">50</p>
+                <p>Wrong Answer</p>
+            </div>
+            <div class="bottom-right box">
+                <p id="correct-ans">50</p>
+                <p>Correct Answer</p>
+            </div>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
