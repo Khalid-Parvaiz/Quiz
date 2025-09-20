@@ -61,6 +61,8 @@ var wrongANS = document.getElementById("wrong-ans")
 var correctANS = document.getElementById("correct-ans")
 var percentage = document.getElementById("percentage")
 var percentBox = document.getElementById("percent-box2")
+var restartBTN = document.getElementById("restart-btn")
+var moduleHeading = document.getElementById("module-heading")
 var wrongAnsPoint = 0
 var correctAnsPoint = 0
 var score = 0 
@@ -77,16 +79,20 @@ function renderQuestion() {
     }
     gotoNextBTN.disabled = true
 }
-
 renderQuestion()
-
 
 function gotoNext() {
     questionNumber++
     renderQuestion()
     showScore.innerHTML = score
-    if (questionNumber == 9) {
+    if (questionNumber > 0){
+        restartBTN.style.display="inline-block"
+
+    }
+    if (questionNumber === 9) {
         gotoNextBTN.style.display = "none"
+        restartBTN.style.display="none"
+        finishBTN.disabled = true
         finishBTN.style.display = "inline-block"
     }
 }
@@ -104,8 +110,12 @@ function checkOption(event) {
     } else  {
         wrongAnsPoint += 1
     }
-    if (40 <= score) {
+    if (score <= 40) {
         percentBox.style.backgroundColor = "red"
+        moduleHeading.innerHTML = "You are Failed! Try Again"
+    } else{
+        percentBox.style.backgroundColor = "green"
+        moduleHeading.innerHTML = "Welldone! You are Pass"
     }
     
     gotoNextBTN.disabled = false
@@ -113,9 +123,23 @@ function checkOption(event) {
 }
 function finishQuiz() {
     module.style.display = "grid"
+    restartBTN.style.display="inline-block"
     percentBox.style.width = score + "%"
     
     percentage.innerText = score + "%"
     correctANS.innerText = correctAnsPoint
     wrongANS.innerText = wrongAnsPoint
+}
+function restartQuiz() {
+    module.style.display = "none"
+    questionNumber = 0;
+    correctAnsPoint = 0;
+    wrongAnsPoint = 0;
+    score = 0;
+    
+    gotoNextBTN.style.display = "inline-block";
+    finishBTN.style.display = "none";
+    restartBTN.style.display = "none"; 
+    
+    renderQuestion();  
 }

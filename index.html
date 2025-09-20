@@ -7,7 +7,7 @@
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <div>
+    <div class="container">
         <p id="question">What is the Founder of Pakistan?</p>
         <ul id="options">
             <li>Altaf</li>
@@ -16,11 +16,13 @@
             <li>Qued</li>
         </ul>
         <button id="gotoNext-btn" onclick="gotoNext()" disabled>Next Question</button>
+        <button id="restart-btn" style="display: none;" onclick="restartQuiz()">Restart</button>
         <button id="finish-btn" style="display: none;" onclick="finishQuiz()" disabled>Finish</button>
     </div>
     <div id="score"></div>
     <div id="module">
         <div class="module-box">
+            <h1 id="module-heading">Welldone! You Are Pass.</h1>
             <div class="top box">
                 <p id="percentage">70%</p>
                 <div class="percent-box">
@@ -35,6 +37,8 @@
                 <p id="correct-ans">50</p>
                 <p>Correct Answer</p>
             </div>
+            
+            <button id="module-rst" onclick="restartQuiz()">Restart</button>
         </div>
     </div>
     <script src="script.js"></script>

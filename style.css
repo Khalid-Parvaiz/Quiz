@@ -1,98 +1,181 @@
-.active-class{
-        background-color: blue !important;
-        color: aliceblue;
-    }
-    .non-active{
-        background-color: white;
-    }
-    #module {
-        position: absolute;
-        left: 0;
-        top: 0;
-        width: 100%;
-        height: 100vh;
-        background: rgba(255, 255, 255, 0.2);
-        backdrop-filter: blur(10px);
-        display: none;
-        place-items: center;
-    }
+* {
+    margin: 0;
+    padding: 0;
+}
 
-    .module-box {
-        width: 1000px;
-        height: 600px;
-        background-color: black;
-        display: grid;
-        place-content: center;
-        border-radius: 25px;
-        display: grid;
-        gap: 80px;
-        grid-template-areas: 'percent percent'
-            'wrong-question correct-question';
-    }
+body {
+    width: 100vw;
+    height: 100vh;
+    display: grid;
+    place-items: center;
+    background-color: black;
+}
 
-    .box {
-        height: 200px;
-        border: 2px solid aliceblue;
-        border-radius: 20px;
-    }
+.container {
+    padding: 50px;
+    width: 1000px;
+    height: 500px;
+    background-color: transparent;
+    border-radius: 10px;
 
-    .top {
-        width: 800px;
-        grid-area: percent;
-        display: flex;
-        flex-direction: column;
-        justify-content: center;
-        align-items: center;
-    }
-    #percentage{
-        font-size: 50px;
-        color: aliceblue;
-    }
-    .percent-box{
-        width: 600px;
-        height: 10px;
-        border-radius: 10px;
-        background-color: rgb(190, 190, 190);
-    }
-    #percent-box2{
-        width: 50%;
-        height: 10px;
-        border-radius: 10px;
-        background-color: green;
-    }
-    .bottom-left {
-        width: 350px;
-        grid-area: wrong-question;
-        background-color: rgba(255, 0, 0, 0.2);
-        border-color: red;
-        display: flex;
-        flex-direction: column;
-        justify-content: center;
-        align-items: center;
-        
-    }
-    #wrong-ans{
-        font-size: 50px;
-    }
-    .bottom-left p{
-        color: red;
-        font-size: 25px;
-    }
-    
-    .bottom-right {
-        width: 350px;
-        grid-area: correct-question;
-        background-color: rgba(0, 128, 0, 0.2);
-        border-color: green;
-        display: flex;
-        flex-direction: column;
-        justify-content: center;
-        align-items: center;
-    }
-    #correct-ans{
-        font-size: 50px;
-    }
-    .bottom-right p{
-        color: green;
-        font-size: 25px;
-    }
+}
+
+#question {
+    font-size: 50px;
+    background-color: aliceblue;
+    border-radius: 10px;
+    padding: 10px;
+    margin: 20px 0;
+}
+
+#options {
+    list-style: none;
+}
+
+.active-class {
+    background-color: blue !important;
+    color: aliceblue;
+}
+
+.non-active {
+    background-color: white;
+    padding: 5px;
+    margin: 10px 0;
+    font-size: 20px;
+    border-radius: 10px;
+    cursor: pointer;
+}
+
+.non-active:hover {
+    background-color: gainsboro;
+    transition: all .3s;
+}
+
+button {
+    margin: 20px 0;
+    width: 150px;
+    height: 50px;
+    border-radius: 10px;
+    font-size: 18px;
+    outline: none;
+    border: none;
+    background-color: blue;
+    color: aliceblue;
+}
+
+.module-box button {
+    margin: 0 35px;
+}
+
+button:hover {
+    background-color: rgb(2, 2, 211);
+}
+
+#module {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100vh;
+    background: rgba(255, 255, 255, 0.2);
+    backdrop-filter: blur(10px);
+    display: none;
+    place-items: center;
+}
+
+.module-box {
+    width: 1000px;
+    height: 600px;
+    background-color: black;
+    display: grid;
+    place-content: center;
+    border-radius: 25px;
+    display: grid;
+    gap: 20px;
+    grid-template-areas: 'heading heading'
+        'percent percent'
+        'wrong-question correct-question';
+}
+
+#module-heading {
+    color: aliceblue;
+    grid-area: heading;
+    text-align: center;
+    grid-area: heading;
+}
+
+.box {
+    margin: 0 35px;
+    height: 200px;
+    border: 2px solid aliceblue;
+    border-radius: 20px;
+}
+
+.top {
+    width: 800px;
+    grid-area: percent;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+#percentage {
+    font-size: 50px;
+    color: aliceblue;
+}
+
+.percent-box {
+    width: 600px;
+    height: 10px;
+    border-radius: 10px;
+    background-color: rgb(190, 190, 190);
+}
+
+#percent-box2 {
+    width: 50%;
+    height: 10px;
+    border-radius: 10px;
+    background-color: green;
+}
+
+.bottom-left {
+    width: 350px;
+    grid-area: wrong-question;
+    background-color: rgba(255, 0, 0, 0.2);
+    border-color: red;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+
+}
+
+#wrong-ans {
+    font-size: 50px;
+}
+
+.bottom-left p {
+    color: red;
+    font-size: 25px;
+}
+
+.bottom-right {
+    width: 350px;
+    grid-area: correct-question;
+    background-color: rgba(0, 128, 0, 0.2);
+    border-color: green;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+#correct-ans {
+    font-size: 50px;
+}
+
+.bottom-right p {
+    color: green;
+    font-size: 25px;
+}
